@@ -3,7 +3,7 @@
   "version": "0.3.3",
   "cherryTestedVersion": "2.2.2",
   "agentsSource": "agents.json",
-  "agentsSha256": "17aa767807fe7553547ce7be72f102eee563092167183611e727a30cadc305bb",
+  "agentsSha256": "01b097f2e45ece227b91b7c1102f8e66ccde09b0ff0612acf93332911bc8ef67",
   "agents": [
     {
       "key": "crm-copilot",

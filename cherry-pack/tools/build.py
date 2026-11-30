@@ -84,7 +84,7 @@ def zip_tree(source: Path, archive: Path, top: str) -> list[str]:
     must sit at `<top>/SKILL.md`, never at the archive root.
     """
     names: list[str] = []
-    files = sorted(
+    files = (
         path
         for path in source.rglob("*")
         if path.is_file() and not path.is_symlink() and not (set(path.relative_to(source).parts) & SKIP_NAMES)
@@ -92,9 +92,10 @@ def zip_tree(source: Path, archive: Path, top: str) -> list[str]:
     )
     archive.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
-        for path in files:
+        for path in sorted(files, key=lambda entry: entry.relative_to(source).as_posix()):
             name = f"{top}/{path.relative_to(source).as_posix()}"
             info = zipfile.ZipInfo(name, ZIP_DATE)
+            info.create_system = 3
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             bundle.writestr(info, path.read_bytes())
@@ -235,7 +236,7 @@ def main() -> None:
                 n=index,
                 f=file_name,
                 name=agent["name"],
-                desc=agent["description"].replace("|", "/"),
+                desc=agent.get("setupPromptDescription", agent["description"]).replace("|", "/"),
             )
         )
         off = ["Управление компьютером"]

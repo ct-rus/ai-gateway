@@ -3,9 +3,13 @@
 # backslash paths in zip files, which Cherry Studio cannot install on macOS.
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
-$python = if (Get-Command py -ErrorAction SilentlyContinue) { @('py', '-3') } else { @('python') }
-$exe = $python[0]
-$pre = @($python | Select-Object -Skip 1)
+if (Get-Command py -ErrorAction SilentlyContinue) {
+    $exe = 'py'
+    $pre = @('-3')
+} else {
+    $exe = 'python'
+    $pre = @()
+}
 & $exe @pre -I tools/build.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $exe @pre -I tools/validate.py
