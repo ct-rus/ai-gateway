@@ -55,6 +55,7 @@ Use this index to find deployment instructions, product guides and project refer
 | --- | --- |
 | [README](README.md) | You need an overview of Oh My CPA and its documentation. |
 | [CT deployment](docs/ct-deployment.md) | You operate the gateway at ai.ctcrm.net or arrange provider access. |
+| [Cherry Studio staff guide (Russian)](docs/ru/cherry-studio/index.html) | You want to use the CT RU gateway from your desktop or connect your assistant to CRM. Download the HTML file and open it locally. |
 | [Install](docs/install.md) · [Install for agents](docs/install-for-agents.md) | You set up a separate installation or guide an agent through one. |
 | [Operations](docs/operations.md) · [SQLite operations](docs/ops/sqlite-operations.md) | You operate the product or need database backup, recovery or key procedures. |
 | [Agent capabilities](docs/agent-capabilities.md) · [CPA compatibility](docs/cpa-v8-compat.md) · [Pricing](docs/pricing.md) | You need the agent/MCP, CPA configuration or pricing contracts. |

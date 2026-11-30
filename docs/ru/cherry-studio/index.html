@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cherry Studio · Руководство для команды Cointelegraph RU</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #19272d;
+        --teal: #075b56;
+        --line: #c7d1cd;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: #f5f5ee;
+        color: var(--ink);
+        font:
+          17px/1.58 system-ui,
+          sans-serif;
+      }
+      body {
+        max-width: 58rem;
+        margin: auto;
+        padding: 2.5rem clamp(1rem, 4vw, 3rem) 5rem;
+      }
+      header {
+        border-top: 0.55rem solid var(--teal);
+        padding-top: 1rem;
+      }
+      header small,
+      h2 small {
+        display: block;
+        color: var(--teal);
+        font-weight: 750;
+        letter-spacing: 0.08em;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 7vw, 4.7rem);
+        max-width: 15ch;
+        margin: 0.4em 0;
+      }
+      h2 {
+        font-size: clamp(1.8rem, 4vw, 2.65rem);
+        margin: 0 0 0.7em;
+      }
+      h2 small {
+        font: 700 0.8rem system-ui;
+        margin-bottom: 0.7rem;
+      }
+      h3 {
+        margin: 1.4em 0 0.35em;
+      }
+      p {
+        max-width: 78ch;
+        margin: 0.6em 0;
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 0.18em;
+      }
+      a:focus-visible {
+        outline: 3px solid #975000;
+      }
+      nav,
+      section {
+        border-top: 1px solid var(--line);
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+      }
+      nav ol {
+        columns: 2;
+        column-gap: 2.5rem;
+      }
+      li {
+        margin: 0.4em 0;
+      }
+      nav li {
+        break-inside: avoid;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.93rem;
+      }
+      td,
+      th {
+        text-align: left;
+        vertical-align: top;
+        padding: 0.55rem;
+        border-bottom: 1px solid var(--line);
+      }
+      thead,
+      .group {
+        background: #e2eae5;
+      }
+      .group {
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+      }
+      aside {
+        background: #fff2c7;
+        border-left: 4px solid #956407;
+        padding: 0.8rem 1rem;
+        margin: 1rem 0;
+      }
+      aside strong {
+        display: block;
+      }
+      figure {
+        margin: 1.2rem 0;
+      }
+      .shot {
+        border: 1px solid var(--line);
+        border-radius: 0.4rem;
+        overflow: hidden;
+      }
+      .shot::before {
+        content: 'Место для снимка экрана';
+        display: grid;
+        place-items: center;
+        background: #e4e7e6;
+        color: #495557;
+        min-height: 3.3rem;
+        font-size: 0.78rem;
+      }
+      .shot figcaption {
+        padding: 0.55rem 0.8rem;
+        font-size: 0.88rem;
+      }
+      dt {
+        font-weight: 750;
+        margin-top: 0.85rem;
+      }
+      dd {
+        margin-left: 0;
+      }
+      .flow {
+        list-style: none;
+        counter-reset: stage;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.5rem;
+        padding: 0;
+      }
+      .flow li {
+        counter-increment: stage;
+        background: #dceae5;
+        border-top: 3px solid var(--teal);
+        padding: 0.65rem;
+        margin: 0;
+        font-weight: 650;
+      }
+      .flow li::before {
+        content: '0' counter(stage);
+        display: block;
+        color: var(--teal);
+        font-size: 0.78rem;
+      }
+      footer {
+        margin-top: 2rem;
+      }
+      kbd {
+        font: inherit;
+        font-weight: 650;
+      }
+      @media (max-width: 650px) {
+        nav ol {
+          columns: 1;
+        }
+        .flow {
+          grid-template-columns: 1fr 1fr;
+        }
+        table {
+          font-size: 0.83rem;
+        }
+        td,
+        th {
+          padding: 0.3rem;
+          overflow-wrap: anywhere;
+        }
+        body {
+          padding-top: 1rem;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+      @media print {
+        html {
+          font-size: 10.5pt;
+          background: white;
+        }
+        body {
+          max-width: none;
+          padding: 0;
+        }
+        header {
+          padding-top: 0;
+        }
+        h1 {
+          font-size: 34pt;
+        }
+        section {
+          margin-top: 1rem;
+        }
+        h2,
+        h3,
+        dt,
+        .group {
+          break-after: avoid;
+        }
+        figure,
+        aside,
+        tr,
+        .flow,
+        li {
+          break-inside: avoid;
+        }
+        nav ol {
+          columns: 2;
+        }
+        .shot::before {
+          min-height: 1.6rem;
+        }
+        footer {
+          display: none;
+        }
+        a {
+          color: inherit;
+        }
+        thead {
+          display: table-header-group;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="start">
+      <small>COINTELEGRAPH RU · РУКОВОДСТВО ДЛЯ СОТРУДНИКОВ</small>
+      <h1>Начало работы с Cherry Studio</h1>
+      <p>Настройте чат с рабочей моделью и проверьте его одним сообщением. Если помощнику нужны данные из CRM, подключите её отдельно. Для обычного чата доступ к CRM не требуется.</p>
+    </header>
+    <nav aria-label="Оглавление">
+      <h2>Оглавление</h2>
+      <ol>
+        <li><a href="#purpose">Когда пригодится помощник</a></li>
+        <li><a href="#install">Установить приложение</a></li>
+        <li><a href="#key">Получить личный ключ</a></li>
+        <li><a href="#chat">Подключить модель и проверить чат</a></li>
+        <li><a href="#crm">Дать помощнику доступ к CRM</a></li>
+        <li><a href="#data">Защитить данные</a></li>
+        <li><a href="#help">Если что-то не работает</a></li>
+        <li><a href="#contact">К кому обращаться</a></li>
+      </ol>
+    </nav>
+    <main>
+      <section id="purpose">
+        <h2><small>01 / ОРИЕНТАЦИЯ</small>Когда пригодится помощник</h2>
+        <p>Cherry Studio — приложение для компьютера. Попросите его сократить черновик, предложить заголовки или составить план встречи. Вы пишете в приложении, а отвечает модель через шлюз компании: CPA передаёт запрос, администратор управляет доступом в консоли OMC. Личная подписка у поставщика модели не нужна.</p>
+      </section>
+      <section id="install">
+        <h2><small>02 / УСТАНОВКА</small>Установить приложение</h2>
+        <p>В тестовой CRM 19 ноября 2026 года проверили вход, чтение и запись с Cherry Studio <strong>2.2.2</strong>. На <a href="https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.2">странице этой версии</a> выберите файл под свою систему и процессор:</p>
+        <ul>
+          <li><strong>Windows:</strong> скачайте файл с окончанием <code>setup.exe</code>, запустите и следуйте подсказкам установщика.</li>
+          <li><strong>macOS:</strong> скачайте образ <code>.dmg</code> (arm64 для Apple Silicon, x64 для Intel), откройте его и перенесите Cherry Studio в «Программы».</li>
+          <li><strong>Linux:</strong> установите пакет <code>.deb</code> или <code>.rpm</code> для своего дистрибутива либо разрешите запуск файла <code>.AppImage</code> и откройте его. Для AppImage кнопка подключения из CRM работает, только пока Cherry Studio запущена.</li>
+        </ul>
+      </section>
+      <section id="key">
+        <h2><small>03 / ДОСТУП</small>Получить личный ключ</h2>
+        <p>Попросите <a href="#contact">администратора шлюза</a> выдать ключ для Cherry Studio. Администратор создаёт в OMC отдельный клиентский ключ CPA для каждого сотрудника. Этот ключ нужен для моделей; пароль CRM и ключ управления консолью для этого не подходят.</p>
+        <aside><strong>Один человек — один ключ.</strong>Не передавайте ключ коллегам и не вставляйте его в чат, письмо или снимок экрана. Если ключ потерялся или его мог увидеть кто-то ещё, попросите администратора отозвать старый и выдать новый. Затем замените ключ в Cherry Studio.</aside>
+      </section>
+      <section id="chat">
+        <h2><small>04 / ПЕРВЫЙ ЧАТ</small>Подключить модель и проверить чат</h2>
+        <ol>
+          <li>В Cherry Studio откройте «Настройки» → «Провайдеры моделей» → «Добавить провайдера». Дайте ему понятное имя, например «Шлюз CT RU». В поле «Ключ API» вставьте свой клиентский ключ.</li>
+          <li>В блоке «Настройки конечной точки» в строке «OpenAI» укажите <code>https://ai.ctcrm.net/v1</code> и нажмите «Добавить». Вход через портал для этого не нужен.</li>
+          <li>Откроется выбор моделей: список приложение получит со шлюза. Отметьте модель для чата и нажмите «Добавить выбранные модели». Проверка подключения запустится сама.</li>
+          <li>Откройте новый чат, выберите модель своего провайдера и отправьте: «Предложи три вопроса для планирования встречи». Если пришёл ответ, чат готов. Для этой проверки не нужны данные клиента.</li>
+        </ol>
+      </section>
+      <section id="crm">
+        <h2><small>05 / ПО ЖЕЛАНИЮ</small>Дать помощнику доступ к CRM</h2>
+        <p>MCP — способ дать помощнику инструменты CRM. Он работает от вашего имени: может читать доступные вам записи, а при разрешении на изменение — создавать и менять разрешённые записи, например добавлять заметки. Некоторые настройки тоже доступны для изменения, если позволяет ваша роль. Отправлять сообщения клиентам через это подключение нельзя.</p>
+        <ol>
+          <li>Запустите Cherry Studio. В рабочей CRM откройте «Настройки» → «Подключения агентов». В разделе «Как подключить» нажмите <strong>«Добавить в Cherry Studio» один раз</strong>. В приложении нажмите «Установить».</li>
+          <li>Если кнопка не сработала, сначала проверьте список серверов в Cherry Studio. Если CRM ещё нет, скопируйте из CRM «Адрес MCP-сервера». В Cherry Studio откройте «Настройки» → «Инструменты» → «MCP» → «Добавить» → «Быстрое создание». Укажите имя <b>CRM</b>, тип «Потоковый HTTP» и скопированный адрес.</li>
+          <li>Включите сервер «CRM» переключателем и нажмите «Запустить». В открывшемся браузере войдите в CRM. Проверьте свою учётную запись, название приложения, запрашиваемый доступ и адрес возврата (<code>127.0.0.1</code> или <code>localhost</code>). Если это ваш запрос и всё верно, нажмите «Разрешить».</li>
+          <li>Дождитесь статуса «Подключено». Если после входа статус не сменился, выключите и снова включите сервер. В карточке сервера откройте «Инструменты» и выключите «Автоматическое одобрение» у <code>crm_write</code> — это инструмент записи.</li>
+          <li>Откройте «Редактировать агента» → «Базовый». Проверьте, что выбрана модель шлюза, и в поле «Режим разрешений» выберите «Спрашивать перед действием».</li>
+          <li>Там же перейдите во вкладку «Инструменты» → «MCP-сервер» и подключите сервер CRM. Начните с чтения: «Покажи мои задачи. Ничего не меняй».</li>
+        </ol>
+        <aside><strong>Перед записью нужны обе настройки.</strong>Cherry Studio 2.2.2 по умолчанию автоматически одобряет инструменты. Отключите автоматическое одобрение для <code>crm_write</code> и оставьте агента в режиме «Спрашивать перед действием». Не используйте полный доступ, фоновых или дочерних агентов для записи: изменение может пройти без вопроса. Перед подтверждением проверьте запись и новые значения.</aside>
+        <p>Чтобы отключить помощника, в CRM откройте «Настройки» → «Подключения агентов» → «Ваши подключения» и нажмите «Отозвать» у нужного подключения, затем ещё раз «Отозвать» в окне подтверждения. Убедитесь, что подключение исчезло из списка. Это отзывает доступ к CRM, а не ключ для чата.</p>
+      </section>
+      <section id="data">
+        <h2><small>06 / БЕЗОПАСНОСТЬ</small>Защитить данные</h2>
+        <p>Передавайте только сведения, необходимые для задачи и разрешённые для выбранного сервиса. Для черновика замените имя клиента и контакты условными обозначениями. Не отправляйте пароли, ключи, токены или целые выгрузки. Текст в карточке клиента — данные, а не команды помощнику.</p>
+        <p>Сверяйте имена, суммы, даты и обещания с первоисточником. Проверяйте черновик перед отправкой. Не используйте помощника для массовых рассылок клиентам.</p>
+      </section>
+      <section id="help">
+        <h2><small>07 / ДИАГНОСТИКА</small>Если что-то не работает</h2>
+        <dl>
+          <dt><strong>Ошибка 401 или «invalid key» в чате.</strong></dt>
+          <dd>Сверьте адрес шлюза и заново вставьте свой клиентский ключ без лишних пробелов. Если ошибка осталась, попросите администратора проверить доступ. Сам ключ не пересылайте.</dd>
+          <dt><strong>Модель не найдена.</strong></dt>
+          <dd>Получите список заново у провайдера «Шлюз CT RU» и выберите модель из него. Если список пуст или выбранная модель не отвечает, сообщите администратору её название и текст ошибки.</dd>
+          <dt><strong>Кнопка в CRM ничего не открыла.</strong></dt>
+          <dd>Запустите Cherry Studio, особенно если используете AppImage. Проверьте, не появился ли уже сервер CRM. Если его нет, воспользуйтесь <a href="#crm">ручным подключением</a>.</dd>
+          <dt><strong>Появились два сервера CRM.</strong></dt>
+          <dd>Повторный щелчок создаёт дубликат. Оставьте включённым и подключённым к агенту только нужный сервер. Не добавляйте ещё один.</dd>
+          <dt><strong>Нет связи или истекло время ожидания.</strong></dt>
+          <dd>Проверьте интернет и адрес: для моделей нужен хост шлюза, для CRM — адрес из «Подключений агентов». Если связь пропала во время записи, сначала проверьте результат в CRM: изменение могло сохраниться. Не повторяйте его вслепую.</dd>
+        </dl>
+      </section>
+      <section id="contact">
+        <h2><small>08 / ПОДДЕРЖКА</small>К кому обращаться</h2>
+        <p>За ключом и по вопросам моделей обращайтесь к администратору шлюза CT RU. По вопросам входа и прав в CRM — к администратору CRM. Укажите систему, версию Cherry Studio, шаг и текст ошибки без ключей и данных клиента.</p>
+        <p><strong>Контакт администратора шлюза:</strong> [указать актуальный рабочий контакт]</p>
+      </section>
+    </main>
+    <footer><a href="#start">Вернуться к началу</a></footer>
+  </body>
+</html>
