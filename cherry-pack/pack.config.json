@@ -1,0 +1,50 @@
+{
+  "name": "ct-ru-cherry-pack",
+  "cherry": {
+    "testedVersion": "2.2.2",
+    "releaseUrl": "https://github.com/CherryHQ/cherry-studio/releases/latest"
+  },
+  "sources": {
+    "agentsJson": "sources/agents.json",
+    "skillsDir": "skills"
+  },
+  "skills": [
+    {
+      "name": "ct-gmail",
+      "required": true,
+      "agents": "*"
+    },
+    {
+      "name": "ct-crm",
+      "required": true,
+      "agents": [
+        "crm-copilot"
+      ]
+    }
+  ],
+  "policy": {
+    "permissionMode": "acceptEdits",
+    "permissionModeLabelRu": "Автоматически принимать правки",
+    "replyLanguage": "Русский",
+    "shellToolId": "Bash",
+    "shellToolLabelRu": "Баш",
+    "webSearchToolId": "mcp__cherry-tools__web_search",
+    "webSearchToolLabelRu": "Веб-поиск",
+    "computerToolId": "mcp__computer",
+    "browserToolId": "mcp__browser"
+  },
+  "bundleFolder": "CT-RU-Cherry",
+  "testPrompts": {
+    "crm-copilot": "Покажи мои открытые сделки в CRM и отметь те, где не было движения больше недели. Ничего не меняй.",
+    "contact-finder": "Найди, кто отвечает за маркетинг в компании <название>: имя, должность и ссылка на источник для каждого факта. В CRM ничего не вноси.",
+    "deal-desk": "Подготовь меня к первой встрече с <компания>: что о них известно и какие вопросы задать. Писем не отправляй.",
+    "proposal-builder": "Собери черновик коммерческого предложения для <компания>. Цены: <ваши цены>. Сначала покажи таблицу цен на проверку.",
+    "partnership-desk": "Найди 5 русскоязычных криптоконференций на ближайшие три месяца, со ссылками. Никому не пиши.",
+    "coordination-desk": "Вот расшифровка встречи: <вставьте текст>. Выдели решения, задачи, ответственных и сроки.",
+    "competitor-radar": "Какие темы за последние сутки были самыми заметными у конкурентов? Дай ссылки и три идеи для нашего плана."
+  },
+  "crmMcpUrl": "https://crm.ctcrm.net/mcp",
+  "crmMcpName": "CT-RU CRM MCP",
+  "archiveUrl": "https://github.com/ct-rus/ai-gateway/raw/refs/heads/main/cherry-pack/dist/ct-ru-cherry-pack-0.3.3.zip",
+  "crmAgentConnectionsUrl": "https://crm.ctcrm.net/settings?tab=agent-connections"
+}
