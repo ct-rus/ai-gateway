@@ -1,0 +1,128 @@
+{
+  "pack": "ct-ru-cherry-pack",
+  "version": "0.3.3",
+  "cherryTestedVersion": "2.2.2",
+  "agentsSource": "agents.json",
+  "agentsSha256": "01b097f2e45ece227b91b7c1102f8e66ccde09b0ff0612acf93332911bc8ef67",
+  "agents": [
+    {
+      "key": "crm-copilot",
+      "name": "CRM-помощник",
+      "file": "setup/agents/01-crm-copilot.md",
+      "chars": 18203,
+      "sha256": "53ac39915e509cadcabfab84c57265894104b21b7d3b27d09a9c41c0391aa1bd",
+      "disabledTools": [
+        "mcp__computer",
+        "Bash",
+        "mcp__cherry-tools__web_search"
+      ],
+      "skills": [
+        "ct-gmail",
+        "ct-crm"
+      ]
+    },
+    {
+      "key": "contact-finder",
+      "name": "Поиск контактов",
+      "file": "setup/agents/02-contact-finder.md",
+      "chars": 9688,
+      "sha256": "8876d615a04925d2cdfb7ead33590ed0e679b73ce71d2d7ec8a2367ea7208a74",
+      "disabledTools": [
+        "mcp__computer",
+        "Bash"
+      ],
+      "skills": [
+        "ct-gmail"
+      ]
+    },
+    {
+      "key": "deal-desk",
+      "name": "Сделки BD",
+      "file": "setup/agents/03-deal-desk.md",
+      "chars": 11288,
+      "sha256": "ce90bc879beafc1830039a3c98e5f8768a5d1737aa5a476ca7abe94232e3fb7c",
+      "disabledTools": [
+        "mcp__computer",
+        "Bash"
+      ],
+      "skills": [
+        "ct-gmail"
+      ]
+    },
+    {
+      "key": "proposal-builder",
+      "name": "Коммерческие предложения",
+      "file": "setup/agents/04-proposal-builder.md",
+      "chars": 10193,
+      "sha256": "4a271d765040edaadfeb593c83b29dfd34aaeb91fd0e6ac3459340da4b21ac26",
+      "disabledTools": [
+        "mcp__computer",
+        "Bash"
+      ],
+      "skills": [
+        "ct-gmail"
+      ]
+    },
+    {
+      "key": "partnership-desk",
+      "name": "Партнёрства и PR",
+      "file": "setup/agents/05-partnership-desk.md",
+      "chars": 11164,
+      "sha256": "12516d8de0b58e057fa0122ffd876442d0fd5ea299f79eb93f46767ee6578274",
+      "disabledTools": [
+        "mcp__computer",
+        "Bash"
+      ],
+      "skills": [
+        "ct-gmail"
+      ]
+    },
+    {
+      "key": "coordination-desk",
+      "name": "Координация команд",
+      "file": "setup/agents/06-coordination-desk.md",
+      "chars": 10248,
+      "sha256": "9f12996cf1ebdd41261ba6ff833abda09ba3ad97ae36b8f43c8f5de6c915c61e",
+      "disabledTools": [
+        "mcp__computer",
+        "Bash",
+        "mcp__cherry-tools__web_search"
+      ],
+      "skills": [
+        "ct-gmail"
+      ]
+    },
+    {
+      "key": "competitor-radar",
+      "name": "Радар конкурентов",
+      "file": "setup/agents/07-competitor-radar.md",
+      "chars": 9463,
+      "sha256": "8fe440e0d8b66e229fb0b55d21dfee7da9242b92afc3bcccc5c744c27f786292",
+      "disabledTools": [
+        "mcp__computer",
+        "Bash"
+      ],
+      "skills": [
+        "ct-gmail"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "ct-gmail",
+      "included": true,
+      "version": "0.2.0",
+      "files": 12,
+      "zip": "skills/ct-gmail.zip",
+      "sha256": "009d9fc9efa3aadb3e1549b35101592498ec183acd3787997e3d18e1f6280b48"
+    },
+    {
+      "name": "ct-crm",
+      "included": true,
+      "version": "1.0.1",
+      "files": 22,
+      "zip": "skills/ct-crm.zip",
+      "sha256": "df4b55b85cee577dcac86d3ab5284a3dcb5406b39680705971a66c3c9986f6d4"
+    }
+  ]
+}

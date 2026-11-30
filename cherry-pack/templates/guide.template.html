@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cherry Studio · Руководство для команды Cointelegraph RU</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #19272d;
+        --teal: #075b56;
+        --line: #c7d1cd;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: #f5f5ee;
+        color: var(--ink);
+        font:
+          17px/1.58 system-ui,
+          sans-serif;
+      }
+      body {
+        max-width: 58rem;
+        margin: auto;
+        padding: 2.5rem clamp(1rem, 4vw, 3rem) 5rem;
+      }
+      header {
+        border-top: 0.55rem solid var(--teal);
+        padding-top: 1rem;
+      }
+      header small,
+      h2 small {
+        display: block;
+        color: var(--teal);
+        font-weight: 750;
+        letter-spacing: 0.08em;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 7vw, 4.7rem);
+        max-width: 15ch;
+        margin: 0.4em 0;
+      }
+      h2 {
+        font-size: clamp(1.8rem, 4vw, 2.65rem);
+        margin: 0 0 0.7em;
+      }
+      h2 small {
+        font: 700 0.8rem system-ui;
+        margin-bottom: 0.7rem;
+      }
+      h3 {
+        margin: 1.4em 0 0.35em;
+      }
+      p {
+        max-width: 78ch;
+        margin: 0.6em 0;
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 0.18em;
+      }
+      a:focus-visible {
+        outline: 3px solid #975000;
+      }
+      nav,
+      section {
+        border-top: 1px solid var(--line);
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+      }
+      nav ol {
+        columns: 2;
+        column-gap: 2.5rem;
+      }
+      li {
+        margin: 0.4em 0;
+      }
+      nav li {
+        break-inside: avoid;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.93rem;
+      }
+      td,
+      th {
+        text-align: left;
+        vertical-align: top;
+        padding: 0.55rem;
+        border-bottom: 1px solid var(--line);
+      }
+      thead,
+      .group {
+        background: #e2eae5;
+      }
+      .group {
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+      }
+      aside {
+        background: #fff2c7;
+        border-left: 4px solid #956407;
+        padding: 0.8rem 1rem;
+        margin: 1rem 0;
+      }
+      aside strong {
+        display: block;
+      }
+      figure {
+        margin: 1.2rem 0;
+      }
+      .shot {
+        border: 1px solid var(--line);
+        border-radius: 0.4rem;
+        overflow: hidden;
+      }
+      .shot::before {
+        content: 'Место для снимка экрана';
+        display: grid;
+        place-items: center;
+        background: #e4e7e6;
+        color: #495557;
+        min-height: 3.3rem;
+        font-size: 0.78rem;
+      }
+      .shot figcaption {
+        padding: 0.55rem 0.8rem;
+        font-size: 0.88rem;
+      }
+      dt {
+        font-weight: 750;
+        margin-top: 0.85rem;
+      }
+      dd {
+        margin-left: 0;
+      }
+      .flow {
+        list-style: none;
+        counter-reset: stage;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.5rem;
+        padding: 0;
+      }
+      .flow li {
+        counter-increment: stage;
+        background: #dceae5;
+        border-top: 3px solid var(--teal);
+        padding: 0.65rem;
+        margin: 0;
+        font-weight: 650;
+      }
+      .flow li::before {
+        content: '0' counter(stage);
+        display: block;
+        color: var(--teal);
+        font-size: 0.78rem;
+      }
+      footer {
+        margin-top: 2rem;
+      }
+      kbd {
+        font: inherit;
+        font-weight: 650;
+      }
+      @media (max-width: 650px) {
+        nav ol {
+          columns: 1;
+        }
+        .flow {
+          grid-template-columns: 1fr 1fr;
+        }
+        table {
+          font-size: 0.83rem;
+        }
+        td,
+        th {
+          padding: 0.3rem;
+          overflow-wrap: anywhere;
+        }
+        body {
+          padding-top: 1rem;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+      @media print {
+        html {
+          font-size: 10.5pt;
+          background: white;
+        }
+        body {
+          max-width: none;
+          padding: 0;
+        }
+        header {
+          padding-top: 0;
+        }
+        h1 {
+          font-size: 34pt;
+        }
+        section {
+          margin-top: 1rem;
+        }
+        h2,
+        h3,
+        dt,
+        .group {
+          break-after: avoid;
+        }
+        figure,
+        aside,
+        tr,
+        .flow,
+        li {
+          break-inside: avoid;
+        }
+        nav ol {
+          columns: 2;
+        }
+        .shot::before {
+          min-height: 1.6rem;
+        }
+        footer {
+          display: none;
+        }
+        a {
+          color: inherit;
+        }
+        thead {
+          display: table-header-group;
+        }
+      }
+      code {overflow-wrap:anywhere;}
+      pre {white-space:pre-wrap; overflow-wrap:anywhere; background:#fff; padding:1rem; font-size:.9rem;}
+      button {font:inherit; padding:.5rem 1rem; cursor:pointer;}
+      @media print {button {display:none;}}
+    </style>
+  </head>
+  <body>
+    <header><small>COINTELEGRAPH RU · РУКОВОДСТВО ДЛЯ СОТРУДНИКОВ</small><h1>Начало работы с Cherry Studio</h1><p>Подключите рабочую модель, установите семь помощников и, если нужно, дайте CRM-помощнику доступ к своим записям.</p></header>
+    <nav aria-label="С чего начать"><h2>С чего начать</h2><ul>
+      <li><b>Новая установка:</b> начните с <a href="#install">установки Cherry Studio</a>. Если приложение уже есть, переходите к подключению модели.</li>
+      <li><b>Обновление:</b> если модель уже отвечает, оставьте провайдера и ключ как есть. <a href="#setup">Отправьте новый архив</a>, затем <a href="#crm">проверьте подключение CRM</a>.</li>
+      <li><b>ИИ не отвечает:</b> сначала <a href="#model">проверьте провайдера и модель</a>. Переустанавливать помощников не нужно.</li>
+    </ul></nav>
+    <section id="install"><h2><small>01 / ПРИЛОЖЕНИЕ</small>Установите Cherry Studio</h2><p>Скачайте <a href="{{CHERRY_RELEASE_URL}}">последнюю версию Cherry Studio</a>. На Windows запустите установщик под свой процессор; на Mac выберите образ для Apple Silicon или Intel и перенесите приложение в «Программы». На Linux выберите пакет для своего дистрибутива или AppImage.</p><p>Откройте приложение. Если оно предлагает войти в аккаунт Cherry, пропустите этот шаг: для рабочего чата он не нужен.</p></section>
+    <section id="model"><h2><small>02 / МОДЕЛЬ</small>Подключите модель по ключу</h2><ol>
+      <li>Личный ключ выдаёт администратор. Не публикуйте и не пересылайте его и не показывайте на снимках экрана. Если ключ стал доступен другим, сообщите администратору.</li>
+      <li>В Cherry Studio откройте «Настройки» → «Провайдеры моделей» → «Добавить провайдера». Назовите его, например, «CT RU» и вставьте свой ключ в поле «Ключ API».</li>
+      <li>В блоке «Настройки конечной точки» в строке «OpenAI» укажите <code>https://ai.ctcrm.net/v1</code> и нажмите «Добавить».</li>
+      <li>В списке моделей можно отметить все модели, кроме тех, в названии которых есть «chat», и нажать «Добавить выбранные модели». Для работы рекомендуем <b>GPT-6.2 Sol</b>: в новом чате выберите её и напишите: «Предложи три вопроса для встречи». Ответ означает, что подключение работает.</li>
+    </ol></section>
+    <section id="setup"><h2><small>03 / ПОМОЩНИКИ</small>Отправьте архив в Cherry Assistant</h2><p><a href="{{ARCHIVE_URL}}">Скачать архив помощников {{VERSION}} (.zip)</a>. Оставьте его в «Загрузках», не распаковывайте. Откройте встроенный Cherry Assistant, выберите GPT-6.2 Sol, прикрепите архив и отправьте запрос целиком. Подтверждайте запросы Cherry на установку.</p>
+    <button id="copy" type="button">Скопировать запрос</button> <span id="status" role="status"></span>
+    <details id="text"><summary>Показать запрос целиком</summary><pre id="prompt">{{SETUP_PROMPT}}</pre></details></section>
+    <section id="skills"><h2>Кому какой помощник нужен</h2><table><thead><tr><th>Помощник</th><th>Для чего</th><th>Навыки</th></tr></thead><tbody>{{ASSISTANT_ROWS}}</tbody></table>
+    <h3>Что такое навыки</h3><p><code>ct-gmail</code> помогает искать и читать переписку, готовить и отправлять письма в Gmail. Он есть у всех семи помощников. Почта открывается во <b>встроенном браузере Cherry Studio</b> (панель браузера в чате помощника), а не в вашем обычном браузере. Один раз войдите там в свой рабочий Gmail сами: когда помощник попросит «Войдите в Gmail в окне браузера», введите логин и пароль в этом окне и ответьте «готово». Пароли и коды помощнику не пишите. Вход сохраняется и общий для всех помощников.</p><p><code>ct-crm</code> предназначен только для CRM-помощника. Основная работа с записями идёт через MCP. Браузерные инструкции навыка — запасной способ, который нужно согласовать отдельно.</p>
+    <p>Запрос установки копирует файлы навыков и инструкций на компьютер. Вручную включать навыки не нужно. Чтобы обновиться, повторите запрос с новым архивом: файлы заменятся, недостающие помощники добавятся, а существующие помощники и чаты сохранятся. У помощников версии 0.2.0 инструкции встроены: они не переключатся на файлы автоматически.</p></section>
+    <section id="crm"><h2><small>04 / ДОСТУП К CRM</small>Подключите CRM-помощника</h2><ol>
+      <li>Откройте «Настройки» → MCP. Ищите сервер по адресу <code>{{CRM_MCP_URL}}</code>, а не по имени. Если он уже есть, включите его и завершите вход. Иначе попросите CRM-помощника: «Подключи и включи CRM MCP для этого агента» и подтвердите отсутствие сервера с таким адресом. Новый сервер называется «{{CRM_MCP_NAME}}».</li>
+      <li>Войдите в CRM в открывшемся браузере. Проверьте, что это ваша учётная запись, запрос пришёл от Cherry Studio, запрошенный доступ вам нужен, а адрес возврата ведёт на ваш компьютер (<code>localhost</code> или <code>127.0.0.1</code>). Если запрос неожиданен или что-то не совпадает, отклоните его. Только после проверки нажмите «Разрешить». Иногда после этого нужно полностью закрыть Cherry Studio и запустить заново.</li>
+      <li>В чате CRM-помощника откройте «Быстрое меню» → MCP у поля ввода. Выберите сервер и проверьте отметку «Выбрано». Попросите вызвать <code>crm_guide</code> без параметра <code>module</code>. В успешном ответе поле <code>actingAs</code> должно указывать на вашу учётную запись.</li>
+      <li>До первой записи откройте «Настройки» → MCP → карточка сервера → «Инструменты». У <code>crm_write</code> оставьте «Включить инструмент» включённым, а «Автоматическое одобрение» выключите. Напишите помощнику: «Готово, автоодобрение crm_write выключено».</li>
+    </ol><aside><strong>Каждую запись подтверждайте сами.</strong>Работайте в обычном чате в режиме «Спрашивать перед действием» или «Автоматически принимать правки». Никогда не используйте «Полный доступ». Не поручайте изменения ни фоновым, ни дочерним агентам: запрос подтверждения может не появиться. Если Cherry не запросила подтверждение, остановитесь и проверьте настройки.</aside>
+    <p>Предпочитаете другой клиент? Шаги для Codex, OpenCode, Claude Code и других программ есть в CRM: <a href="{{CRM_AGENT_CONNECTIONS_URL}}">«Настройки» → «Подключения агентов»</a>. Чтобы отключить клиент, там же найдите его подключение и нажмите «Отозвать», затем ещё раз «Отозвать».</p></section>
+    <section id="help"><h2>Если что-то не работает</h2><ul>
+      <li><b>Нет модели:</b> проверьте, что провайдер включён и GPT-6.2 Sol добавлена в его список. Выберите её и в самом Cherry Assistant.</li>
+      <li><b>Архив не прикрепляется:</b> оставьте его в «Загрузках» и отправьте запрос без вложения. Установка прервалась? Повторите тот же запрос: существующие помощники будут пропущены.</li>
+      <li><b>Помощник не создал MCP:</b> откройте «Настройки» → MCP → «Добавить» → «Быстрое создание». Имя — «{{CRM_MCP_NAME}}», тип — «Потоковый HTTP», адрес — <code>{{CRM_MCP_URL}}</code>. Добавьте и включите сервер, войдите и выберите его в чате. Не создавайте дубликат.</li>
+      <li><b>Вход истёк или не открылся:</b> в настройках MCP откройте сервер и нажмите «Повторить». Завершите вход, при необходимости перезапустите приложение и снова проверьте <code>actingAs</code>. Если не помогло, сохраните текст ошибки без ключа и личной ссылки.</li>
+    </ul></section>
+    <script>
+      document.getElementById('copy').addEventListener('click', async () => {
+        const prompt = document.getElementById('prompt');
+        const status = document.getElementById('status');
+        try {
+          await navigator.clipboard.writeText(prompt.textContent);
+          status.textContent = 'Запрос скопирован.';
+        } catch {
+          document.getElementById('text').open = true;
+          const range = document.createRange(); range.selectNodeContents(prompt);
+          const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+          status.textContent = 'Запрос выделен. Скопируйте его через меню «Копировать».';
+        }
+      });
+    </script>
+  </body>
+</html>
